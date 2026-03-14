@@ -1,0 +1,119 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply font-dm-sans text-apple-primary bg-apple-bg;
+  }
+
+  h1 {
+    @apply text-3xl font-bold;
+  }
+
+  h2 {
+    @apply text-2xl font-semibold;
+  }
+
+  h3 {
+    @apply text-lg font-semibold;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-white rounded-apple shadow-apple p-6;
+  }
+
+  .card-elevated {
+    @apply bg-white rounded-apple shadow-apple-lg p-6;
+  }
+
+  .badge {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-sm font-medium;
+  }
+
+  .badge-green {
+    @apply badge bg-green-50 text-apple-green;
+  }
+
+  .badge-red {
+    @apply badge bg-red-50 text-apple-red;
+  }
+
+  .badge-amber {
+    @apply badge bg-amber-50 text-apple-amber;
+  }
+
+  .badge-blue {
+    @apply badge bg-blue-50 text-apple-blue;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center px-4 py-2 rounded-apple-sm font-medium transition-colors;
+  }
+
+  .btn-primary {
+    @apply btn bg-apple-blue text-white hover:bg-blue-600;
+  }
+
+  .btn-secondary {
+    @apply btn bg-apple-surface text-apple-primary hover:bg-gray-200;
+  }
+
+  .pill {
+    @apply inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-red-100 text-apple-red;
+  }
+
+  /* === GLASSMORPHISM CARD === */
+  .glass-card {
+    @apply bg-white/80 border border-white/40 rounded-apple shadow-apple-lg;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+
+  /* === KPI GRADIENT CARDS with 3D hover === */
+  .kpi-card {
+    @apply glass-card p-6 relative overflow-hidden transition-all duration-200;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.08), inset 0 1px 0 rgba(255,255,255,0.8);
+    transform: perspective(1000px) rotateX(0deg);
+  }
+  .kpi-card:hover {
+    transform: perspective(1000px) rotateX(-2deg) translateY(-3px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.13), inset 0 1px 0 rgba(255,255,255,0.9);
+  }
+  .kpi-gradient-blue   { background: linear-gradient(135deg,rgba(0,113,227,.1) 0%,rgba(0,113,227,.02) 100%); border-left: 3px solid #0071E3; }
+  .kpi-gradient-green  { background: linear-gradient(135deg,rgba(52,199,89,.1)  0%,rgba(52,199,89,.02)  100%); border-left: 3px solid #34C759; }
+  .kpi-gradient-red    { background: linear-gradient(135deg,rgba(255,59,48,.1)  0%,rgba(255,59,48,.02)  100%); border-left: 3px solid #FF3B30; }
+  .kpi-gradient-amber  { background: linear-gradient(135deg,rgba(255,149,0,.1)  0%,rgba(255,149,0,.02)  100%); border-left: 3px solid #FF9500; }
+  .kpi-gradient-purple { background: linear-gradient(135deg,rgba(175,82,222,.1) 0%,rgba(175,82,222,.02) 100%); border-left: 3px solid #AF52DE; }
+  .kpi-gradient-indigo { background: linear-gradient(135deg,rgba(94,92,230,.1)  0%,rgba(94,92,230,.02)  100%); border-left: 3px solid #5E5CE6; }
+
+  /* === CHART CARD === */
+  .chart-card {
+    @apply glass-card p-6;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.06), inset 0 1px 0 rgba(255,255,255,0.8);
+  }
+
+  /* === TAB NAVIGATION === */
+  .report-tab          { @apply px-5 py-2 rounded-apple-sm font-medium text-sm transition-all; }
+  .report-tab-active   { @apply report-tab bg-apple-blue text-white shadow-apple; }
+  .report-tab-inactive { @apply report-tab text-apple-secondary hover:text-apple-primary hover:bg-apple-surface; }
+
+  /* === SCORE PILLS for scorecards === */
+  .score-pill       { @apply inline-flex items-center justify-center w-10 h-10 rounded-full font-bold text-sm shrink-0; }
+  .score-pill-green { @apply score-pill bg-green-100 text-apple-green; }
+  .score-pill-amber { @apply score-pill bg-amber-100 text-apple-amber; }
+  .score-pill-red   { @apply score-pill bg-red-100 text-apple-red; }
+
+  /* === AI COACHING CHIPS === */
+  .insight-chip-strength { @apply inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-green-50 text-apple-green text-sm font-medium; }
+  .insight-chip-weakness { @apply inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-red-50 text-apple-red text-sm font-medium; }
+
+  /* === CALL LIST ROW === */
+  .call-row { @apply transition-all cursor-pointer; }
+  .call-row:hover { background: rgba(0,113,227,0.04); box-shadow: inset 3px 0 0 #0071E3; }
+
+  /* === SECTION HEADINGS === */
+  .section-heading { @apply text-lg font-semibold text-apple-primary flex items-center gap-2 mb-4; }
+}

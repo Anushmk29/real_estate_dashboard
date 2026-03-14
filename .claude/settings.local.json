@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install:*)",
+      "Bash(npx tsc:*)",
+      "Bash(\"d:\\\\Autonoetic_edge\\\\gaurav_demo\\\\.env\":*)",
+      "Bash(ls -1 *.json *.ts *.js *.html *.md)"
+    ]
+  }
+}
