@@ -298,13 +298,13 @@ export default function ReportsPage() {
 
   // ── Unified Call List ─────────────────────────────────────────────────────────
   const unifiedCallList = useMemo(() => {
-    const q = qualEvals.map(e => ({ id: e.id, type: 'qualification' as const, date: e.created_at, caller: e.caller_name, contact: e.number, score: e.summary?.script_adherence_score || 0, callType: 'Qualification', status: e.completion_status, extra: e.summary?.recommended_next_action || '' }))
-    const c = closingEvals.map(e => ({ id: e.id, type: 'closing' as const, date: e.created_at, caller: e.caller_name, contact: e.number, score: e.summary?.closing_execution_score || 0, callType: 'Closing', status: e.completion_status, extra: e.deal_outcome?.outcome || '' }))
+    const q = qualEvals.map(e => ({ id: e.id, type: 'qualification' as const, date: e.created_at, caller: e.caller_name, contact: e.number, score: Math.min(e.summary?.script_adherence_score || 0, 10), callType: 'Qualification', status: e.completion_status, extra: e.summary?.recommended_next_action || '' }))
+    const c = closingEvals.map(e => ({ id: e.id, type: 'closing' as const, date: e.created_at, caller: e.caller_name, contact: e.number, score: Math.min(e.summary?.closing_execution_score || 0, 10), callType: 'Closing', status: e.completion_status, extra: e.deal_outcome?.outcome || '' }))
     return [...q, ...c].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
   }, [qualEvals, closingEvals])
 
   const filteredCallList = useMemo(() => unifiedCallList.filter(c => {
-    const ms = !callSearch || c.caller.toLowerCase().includes(callSearch.toLowerCase()) || c.contact.includes(callSearch)
+    const ms = !callSearch || (c.caller || '').toLowerCase().includes(callSearch.toLowerCase()) || String(c.contact || '').includes(callSearch)
     const mt = callTypeFilter === 'all' || c.type === callTypeFilter
     return ms && mt
   }), [unifiedCallList, callSearch, callTypeFilter])
@@ -414,30 +414,37 @@ export default function ReportsPage() {
 
             {/* Overall Score */}
             <div className="mb-5 p-4 bg-gradient-to-r from-blue-50 to-purple-50 rounded-apple-sm border border-blue-100 space-y-3">
-              <div className="flex items-center justify-between gap-3">
-                <div>
-                  <p className="text-xs text-apple-secondary mb-1">Overall CRM Completion</p>
-                  <p className={`text-3xl font-bold ${scoreTextColor(qual.crm_checklist?.crm_completion_score || 0)}`}>
-                    {qual.crm_checklist?.crm_completion_score || 0}<span className="text-lg text-apple-secondary">/10</span>
-                  </p>
-                </div>
-                <span className={`px-3 py-1.5 rounded-full font-semibold text-xs whitespace-nowrap ${
-                  (qual.crm_checklist?.crm_completion_score || 0) >= 8 ? 'bg-green-100 text-apple-green' :
-                  (qual.crm_checklist?.crm_completion_score || 0) >= 5 ? 'bg-amber-100 text-apple-amber' :
-                  'bg-red-100 text-apple-red'
-                }`}>
-                  {(qual.crm_checklist?.crm_completion_score || 0) >= 8 ? 'Strong' : (qual.crm_checklist?.crm_completion_score || 0) >= 5 ? 'Average' : 'Needs Work'}
-                </span>
-              </div>
-              <div className="w-full bg-white rounded-full h-3 border border-gray-200 overflow-hidden">
-                <div
-                  className="h-3 rounded-full transition-all duration-500"
-                  style={{
-                    width: `${((qual.crm_checklist?.crm_completion_score || 0) / 10) * 100}%`,
-                    background: (qual.crm_checklist?.crm_completion_score || 0) >= 8 ? '#34C759' : (qual.crm_checklist?.crm_completion_score || 0) >= 5 ? '#FF9500' : '#FF3B30',
-                  }}
-                />
-              </div>
+              {(() => {
+                const clampedScore = Math.min(qual.crm_checklist?.crm_completion_score || 0, 10)
+                return (
+                  <>
+                    <div className="flex items-center justify-between gap-3">
+                      <div>
+                        <p className="text-xs text-apple-secondary mb-1">Overall CRM Completion</p>
+                        <p className={`text-3xl font-bold ${scoreTextColor(clampedScore)}`}>
+                          {clampedScore}<span className="text-lg text-apple-secondary">/10</span>
+                        </p>
+                      </div>
+                      <span className={`px-3 py-1.5 rounded-full font-semibold text-xs whitespace-nowrap ${
+                        clampedScore >= 8 ? 'bg-green-100 text-apple-green' :
+                        clampedScore >= 5 ? 'bg-amber-100 text-apple-amber' :
+                        'bg-red-100 text-apple-red'
+                      }`}>
+                        {clampedScore >= 8 ? 'Strong' : clampedScore >= 5 ? 'Average' : 'Needs Work'}
+                      </span>
+                    </div>
+                    <div className="w-full bg-white rounded-full h-3 border border-gray-200 overflow-hidden">
+                      <div
+                        className="h-3 rounded-full transition-all duration-500"
+                        style={{
+                          width: `${(clampedScore / 10) * 100}%`,
+                          background: clampedScore >= 8 ? '#34C759' : clampedScore >= 5 ? '#FF9500' : '#FF3B30',
+                        }}
+                      />
+                    </div>
+                  </>
+                )
+              })()}
             </div>
 
             {/* Checklist Items */}
