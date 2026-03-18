@@ -166,31 +166,38 @@ export default function QualificationDetail({ evaluation, onBack }: Qualificatio
         {/* Overall Score */}
         <div className="mb-5 p-4 bg-gradient-to-r from-blue-50 to-purple-50 rounded-apple-sm border border-blue-100 space-y-3">
           {(() => {
-            const rawScore = crm.crm_completion_score || 0
-            const clampedScore = Math.min(rawScore, 10)
+            const checklistItems = [
+              'rapport_built', 'motive_understood', 'callback_scheduled',
+              'deal_killers_noted', 'property_facts_collected', 'price_expectation_captured'
+            ]
+            const completedCount = checklistItems.filter(key => {
+              const val = crm[key]
+              return val === true || val === 'true' || val === 'Yes'
+            }).length
+            const calculatedScore = (completedCount / 6) * 10
             return (
               <>
                 <div className="flex items-center justify-between gap-3">
                   <div>
                     <p className="text-xs text-apple-secondary mb-1">Overall CRM Completion</p>
                     <p className="text-3xl font-bold text-apple-primary">
-                      {clampedScore}<span className="text-lg text-apple-secondary">/10</span>
+                      {Math.round(calculatedScore)}<span className="text-lg text-apple-secondary">/10</span>
                     </p>
                   </div>
                   <span className={`px-3 py-1.5 rounded-full font-semibold text-xs whitespace-nowrap ${
-                    clampedScore >= 8 ? 'bg-green-100 text-apple-green' :
-                    clampedScore >= 5 ? 'bg-amber-100 text-apple-amber' :
+                    calculatedScore >= 8 ? 'bg-green-100 text-apple-green' :
+                    calculatedScore >= 5 ? 'bg-amber-100 text-apple-amber' :
                     'bg-red-100 text-apple-red'
                   }`}>
-                    {clampedScore >= 8 ? 'Strong' : clampedScore >= 5 ? 'Average' : 'Needs Work'}
+                    {calculatedScore >= 8 ? 'Strong' : calculatedScore >= 5 ? 'Average' : 'Needs Work'}
                   </span>
                 </div>
                 <div className="w-full bg-white rounded-full h-3 border border-gray-200 overflow-hidden">
                   <div
                     className="h-3 rounded-full transition-all duration-500"
                     style={{
-                      width: `${(clampedScore / 10) * 100}%`,
-                      background: clampedScore >= 8 ? '#34C759' : clampedScore >= 5 ? '#FF9500' : '#FF3B30',
+                      width: `${(calculatedScore / 10) * 100}%`,
+                      background: calculatedScore >= 8 ? '#34C759' : calculatedScore >= 5 ? '#FF9500' : '#FF3B30',
                     }}
                   />
                 </div>
