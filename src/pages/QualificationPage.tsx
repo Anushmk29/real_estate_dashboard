@@ -54,11 +54,11 @@ export default function QualificationPage() {
   }
 
   const avgScriptAdherence = evaluations.length > 0
-    ? (evaluations.reduce((sum, e) => sum + (e.summary?.script_adherence_score || 0), 0) / evaluations.length).toFixed(1)
+    ? (evaluations.reduce((sum, e) => sum + Math.min(e.summary?.script_adherence_score || 0, 10), 0) / evaluations.length).toFixed(1)
     : 0
 
   const avgCrmCompletion = evaluations.length > 0
-    ? (evaluations.reduce((sum, e) => sum + (e.crm_checklist?.crm_completion_score || 0), 0) / evaluations.length).toFixed(1)
+    ? (evaluations.reduce((sum, e) => sum + Math.min(e.crm_checklist?.crm_completion_score || 0, 10), 0) / evaluations.length).toFixed(1)
     : 0
 
   const needingAttention = evaluations.filter(e => (e.summary?.script_adherence_score || 0) < 60).length

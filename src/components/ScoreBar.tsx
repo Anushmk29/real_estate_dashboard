@@ -7,9 +7,10 @@ interface ScoreBarProps {
 }
 
 export default function ScoreBar({ label, score, max = 10 }: ScoreBarProps) {
-  const percentage = (score / max) * 100
-  const textColor = scoreTextColor(score)
-  const bgColor = scoreBackgroundColor(score)
+  const clampedScore = Math.min(score, max)
+  const percentage = (clampedScore / max) * 100
+  const textColor = scoreTextColor(clampedScore)
+  const bgColor = scoreBackgroundColor(clampedScore)
 
   return (
     <div className="flex items-center gap-4">
@@ -17,13 +18,13 @@ export default function ScoreBar({ label, score, max = 10 }: ScoreBarProps) {
       <div className="flex-1">
         <div className="w-full bg-gray-100 rounded-full h-2 overflow-hidden">
           <div
-            className={`h-full rounded-full transition-all ${scoreColor(score) === 'apple-green' ? 'bg-apple-green' : scoreColor(score) === 'apple-amber' ? 'bg-apple-amber' : 'bg-apple-red'}`}
+            className={`h-full rounded-full transition-all ${scoreColor(clampedScore) === 'apple-green' ? 'bg-apple-green' : scoreColor(clampedScore) === 'apple-amber' ? 'bg-apple-amber' : 'bg-apple-red'}`}
             style={{ width: `${percentage}%` }}
           />
         </div>
       </div>
       <span className={`badge ${bgColor} ${textColor} min-w-16 text-center`}>
-        {score}/{max}
+        {clampedScore}/{max}
       </span>
     </div>
   )

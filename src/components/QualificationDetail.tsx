@@ -165,30 +165,38 @@ export default function QualificationDetail({ evaluation, onBack }: Qualificatio
 
         {/* Overall Score */}
         <div className="mb-5 p-4 bg-gradient-to-r from-blue-50 to-purple-50 rounded-apple-sm border border-blue-100 space-y-3">
-          <div className="flex items-center justify-between gap-3">
-            <div>
-              <p className="text-xs text-apple-secondary mb-1">Overall CRM Completion</p>
-              <p className="text-3xl font-bold text-apple-primary">
-                {crm.crm_completion_score || 0}<span className="text-lg text-apple-secondary">/10</span>
-              </p>
-            </div>
-            <span className={`px-3 py-1.5 rounded-full font-semibold text-xs whitespace-nowrap ${
-              (crm.crm_completion_score || 0) >= 8 ? 'bg-green-100 text-apple-green' :
-              (crm.crm_completion_score || 0) >= 5 ? 'bg-amber-100 text-apple-amber' :
-              'bg-red-100 text-apple-red'
-            }`}>
-              {(crm.crm_completion_score || 0) >= 8 ? 'Strong' : (crm.crm_completion_score || 0) >= 5 ? 'Average' : 'Needs Work'}
-            </span>
-          </div>
-          <div className="w-full bg-white rounded-full h-3 border border-gray-200 overflow-hidden">
-            <div
-              className="h-3 rounded-full transition-all duration-500"
-              style={{
-                width: `${((crm.crm_completion_score || 0) / 10) * 100}%`,
-                background: (crm.crm_completion_score || 0) >= 8 ? '#34C759' : (crm.crm_completion_score || 0) >= 5 ? '#FF9500' : '#FF3B30',
-              }}
-            />
-          </div>
+          {(() => {
+            const rawScore = crm.crm_completion_score || 0
+            const clampedScore = Math.min(rawScore, 10)
+            return (
+              <>
+                <div className="flex items-center justify-between gap-3">
+                  <div>
+                    <p className="text-xs text-apple-secondary mb-1">Overall CRM Completion</p>
+                    <p className="text-3xl font-bold text-apple-primary">
+                      {clampedScore}<span className="text-lg text-apple-secondary">/10</span>
+                    </p>
+                  </div>
+                  <span className={`px-3 py-1.5 rounded-full font-semibold text-xs whitespace-nowrap ${
+                    clampedScore >= 8 ? 'bg-green-100 text-apple-green' :
+                    clampedScore >= 5 ? 'bg-amber-100 text-apple-amber' :
+                    'bg-red-100 text-apple-red'
+                  }`}>
+                    {clampedScore >= 8 ? 'Strong' : clampedScore >= 5 ? 'Average' : 'Needs Work'}
+                  </span>
+                </div>
+                <div className="w-full bg-white rounded-full h-3 border border-gray-200 overflow-hidden">
+                  <div
+                    className="h-3 rounded-full transition-all duration-500"
+                    style={{
+                      width: `${(clampedScore / 10) * 100}%`,
+                      background: clampedScore >= 8 ? '#34C759' : clampedScore >= 5 ? '#FF9500' : '#FF3B30',
+                    }}
+                  />
+                </div>
+              </>
+            )
+          })()}
         </div>
 
         {/* Checklist Items */}

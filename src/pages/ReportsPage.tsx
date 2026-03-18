@@ -128,12 +128,12 @@ export default function ReportsPage() {
   const kpi = useMemo(() => {
     const totalCalls = qualEvals.length + closingEvals.length
     const avgQualScore = qualEvals.length > 0
-      ? qualEvals.reduce((s, e) => s + (e.summary?.script_adherence_score || 0), 0) / qualEvals.length : 0
+      ? qualEvals.reduce((s, e) => s + Math.min(e.summary?.script_adherence_score || 0, 10), 0) / qualEvals.length : 0
     const avgClosingScore = closingEvals.length > 0
-      ? closingEvals.reduce((s, e) => s + (e.summary?.closing_execution_score || 0), 0) / closingEvals.length : 0
+      ? closingEvals.reduce((s, e) => s + Math.min(e.summary?.closing_execution_score || 0, 10), 0) / closingEvals.length : 0
     const contractsSigned = closingEvals.filter(e => e.deal_outcome?.contract_signed_on_call).length
     const avgCrmScore = qualEvals.length > 0
-      ? qualEvals.reduce((s, e) => s + (e.crm_checklist?.crm_completion_score || 0), 0) / qualEvals.length : 0
+      ? qualEvals.reduce((s, e) => s + Math.min(e.crm_checklist?.crm_completion_score || 0, 10), 0) / qualEvals.length : 0
     const highProbDeals = qualEvals.filter(e => e.deal_analysis?.deal_probability?.toLowerCase() === 'high').length
       + closingEvals.filter(e => e.summary?.deal_probability?.toLowerCase() === 'high').length
     const conversionRate = closingEvals.length > 0 ? (contractsSigned / closingEvals.length) * 100 : 0
