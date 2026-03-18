@@ -747,7 +747,7 @@ export default function ReportsPage() {
                   { label: 'Avg Qual Score', value: animQual, isInt: false, sub: 'Script adherence /10', gradient: 'kpi-gradient-indigo', icon: '📋' },
                   { label: 'Avg Closing Score', value: animClosing, isInt: false, sub: 'Execution /10', gradient: 'kpi-gradient-green', icon: '🎯' },
                   { label: 'Contracts Signed', value: animContracts, isInt: true, sub: `${kpi.conversionRate.toFixed(1)}% conversion rate`, gradient: 'kpi-gradient-amber', icon: '✍️' },
-                  { label: 'Avg CRM Score', value: animCrm, isInt: false, sub: 'Checklist completion /10', gradient: 'kpi-gradient-purple', icon: '🗂️' },
+                  { label: 'Avg CRM Score', value: animCrm, isInt: true, sub: 'Checklist completion /10', gradient: 'kpi-gradient-purple', icon: '🗂️' },
                   { label: 'High Prob Deals', value: animHighProb, isInt: true, sub: 'Across all call types', gradient: 'kpi-gradient-red', icon: '🔥' },
                 ].map(({ label, value, isInt, sub, gradient, icon }) => (
                   <div key={label} className={`kpi-card ${gradient}`}>
